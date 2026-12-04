@@ -1,0 +1,26 @@
+{
+  "slug": "agng2-web",
+  "workspace_app_dir": "apps/web",
+  "base_url": "http://127.0.0.1:3210",
+  "csrf_cookie": "agng_csrf",
+  "start": [
+    {"name": "next-dev", "cmd": ["node", "../../node_modules/next/dist/bin/next", "dev", "--webpack", "-p", "3210", "-H", "127.0.0.1"], "cwd": "{app}",
+     "env": {"MOCK_EXTERNAL_SERVICES": "true", "APP_BASE_URL": "http://127.0.0.1:3210", "NEXT_TELEMETRY_DISABLED": "1"},
+     "port": 3210, "ready_url": "http://127.0.0.1:3210/api/runtime", "timeout": 240}
+  ],
+  "goal": "Use the AG:NG Corpus Architect web app as a user in local verification mode: open the sign-in page, check the runtime mode, get a session token, sign in, open the corpus page, then look at the workspace state and the runs list. Say done after the runs list.",
+  "required": ["open_sign_in", "check_runtime", "get_session_token", "sign_in", "open_corpus", "view_state", "list_runs"],
+  "max_steps": 14,
+  "actions": {
+    "open_home": {"describe": "open the home page (redirects to sign-in when signed out)", "method": "GET", "path": "/", "expect": {"status": [200, 307, 308]}},
+    "open_sign_in": {"describe": "open the sign-in page", "method": "GET", "path": "/sign-in", "expect": {"contains": ["Enter the private workspace"], "title_not": "not found|404|error"}},
+    "check_runtime": {"describe": "check which authentication mode the server runs in", "method": "GET", "path": "/api/runtime", "expect": {"json": {"mockExternalServices": true}}},
+    "get_session_token": {"describe": "get the local sign-in session token", "method": "GET", "path": "/api/session/mock", "expect": {"json": {"enabled": true}}},
+    "sign_in": {"describe": "sign in to the local workspace", "method": "POST", "path": "/api/session/mock", "body": {}, "expect": {"json": {"authenticated": true}}},
+    "open_corpus": {"describe": "open the corpus page (needs sign-in)", "method": "GET", "path": "/corpus", "expect": {"status": [200], "title_not": "not found|404|error"}},
+    "open_chat": {"describe": "open the chat page (needs sign-in)", "method": "GET", "path": "/chat", "expect": {"status": [200]}},
+    "view_state": {"describe": "read the workspace state", "method": "GET", "path": "/api/state", "expect": {"status": [200]}},
+    "list_runs": {"describe": "list synthesis runs", "method": "GET", "path": "/api/runs", "expect": {"status": [200]}},
+    "health": {"describe": "check server health", "method": "GET", "path": "/api/health", "expect": {"status": [200, 503]}}
+  }
+}

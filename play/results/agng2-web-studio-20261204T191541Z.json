@@ -1,0 +1,37 @@
+{
+  "boot": [],
+  "duration_s": 240,
+  "finished_at": "2026-12-04T14:15:41-05:00",
+  "goal": "Use the AG:NG Corpus Architect web app as a user in local verification mode: open the sign-in page, check the runtime mode, get a session token, sign in, open the corpus page, then look at the workspace state and the runs list. Say done after the runs list.",
+  "host": "studio",
+  "missing": [
+    "open_sign_in",
+    "check_runtime",
+    "get_session_token",
+    "sign_in",
+    "open_corpus",
+    "view_state",
+    "list_runs"
+  ],
+  "model": "qwen2.5:7b-instruct",
+  "notes": [
+    "overlaid 129 tracked files of this repo into the workspace app folder",
+    "error: next-dev did not become ready at http://127.0.0.1:3210/api/runtime"
+  ],
+  "pass": false,
+  "repo_head": "b3f9df9",
+  "required": [
+    "open_sign_in",
+    "check_runtime",
+    "get_session_token",
+    "sign_in",
+    "open_corpus",
+    "view_state",
+    "list_runs"
+  ],
+  "schema": "agng2.play.v1",
+  "slug": "agng2-web",
+  "started_at": "2026-12-04T14:11:40-05:00",
+  "started_at_utc": "2026-12-04T19:11:40+00:00",
+  "steps": []
+}
