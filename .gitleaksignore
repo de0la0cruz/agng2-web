@@ -1,0 +1,10 @@
+# Reviewed false positives: test idempotency keys, fake secret-shaped test markers, and sha256 file hashes.
+agng2-web/app/api/cloud-control/route.test.ts:generic-api-key:12
+agng2-web/lib/cloud-control-queue-check.test.ts:generic-api-key:13
+agng2-web/lib/cloud-control-activation.test.ts:generic-api-key:11
+agng2-web/lib/cloud-control.test.ts:generic-api-key:37
+agng2-web/lib/cloud-control.test.ts:generic-api-key:46
+agng2-web/lib/cloud-control.test.ts:generic-api-key:55
+agng2-web/lib/cloud-control.test.ts:generic-api-key:83
+agng2-web/lib/cloud-control-provider-uncertainty.test.ts:generic-api-key:226
+agng2-web/lib/cloud-control-provider-uncertainty.test.ts:generic-api-key:322
